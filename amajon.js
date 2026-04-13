@@ -1,4 +1,5 @@
 import {cart} from './cart.js';
+import { products} from './data/products.js';
 
 let productHTML = '';
 
