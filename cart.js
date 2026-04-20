@@ -14,15 +14,8 @@ export function addToCart(productId)
     if (matchingItem) {
       matchingItem.quantity += 1;
     } else {
-      let productName;
-      products.forEach((product) => {
-        if (product.id === productId) {
-          productName = product.name;
-        }
-      });
       cart.push({
         productId: productId,
-        productName: productName,
         quantity: 1
       });
     }
