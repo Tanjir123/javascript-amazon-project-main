@@ -1,5 +1,6 @@
 import {cart} from './cart.js'
 import { products } from './data/products.js'
+import { FormatCurrency } from './utilit/formatCurrency.js';
 
 let cartSummaryHTML='';
 
@@ -33,7 +34,7 @@ cartSummaryHTML+=
                 ${matchingProduct.name}
             </div>
             <div class="product-price">
-                ${(matchingProduct.priceCents)/100}
+                ${FormatCurrency(matchingProduct.priceCents)}
             </div>
             <div class="product-quantity">
                 <span>
