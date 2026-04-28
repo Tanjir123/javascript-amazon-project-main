@@ -3,6 +3,7 @@ import { products } from './data/products.js'
 import { FormatCurrency } from './utilit/formatCurrency.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from './deliveryOption.js';
+import  './backend-practice.js';
 
 function renderOrderSummary() {
   let cartSummaryHTML='';
