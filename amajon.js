@@ -8,7 +8,7 @@ products.forEach((product) => {
   productHTML += `
     <div class="product-container">
       <div class="product-image-container">
-        <img class="product-image" src="${product.image}">
+        <img class="product-image" src="${product.image}" alt="${product.name}">
       </div>
 
       <div class="product-name limit-text-to-2-lines">
@@ -27,7 +27,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-quantity-container">
-        <select>
+        <select class="js-quantity-selector-${product.id}">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -70,10 +70,14 @@ document.querySelector('.products-grid').innerHTML = productHTML;
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
-    addToCart(productId);
+    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+    const quantity = Number(quantitySelector.value);
+    addToCart(productId, quantity);
     UpdateCartQuantity()
     
     
   });
 });
+
+UpdateCartQuantity();
    
